@@ -3,15 +3,17 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, user-scalable=yes">
-    <title>Netflix</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Netflix Clone</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%23111'/><path d='M4 2h3l2 7V2h3v12H9L7 7v7H4z' fill='%23e50914'/></svg>">
     <link rel="stylesheet" href="netflix.css">
+    <script src="netflix.js" defer></script>
 </head>
 
 <body>
-    <header>
+    <header id="top">
         <div>
-            <a href="/" class="logo">
+            <a href="#top" class="logo" aria-label="Home">
                 <svg viewBox="0 0 111 30" class="svg-icon svg-icon-netflix-logo" aria-hidden="true" focusable="false">
                     <g id="netflix-logo">
                         <path
@@ -28,12 +30,12 @@
                         d="M4.083 9h1.946c.089-1.546.383-2.97.837-4.118A6.004 6.004 0 004.083 9zM10 2a8 8 0 100 16 8 8 0 000-16zm0 2c-.076 0-.232.032-.465.262-.238.234-.497.623-.737 1.182-.389.907-.673 2.142-.766 3.556h3.936c-.093-1.414-.377-2.649-.766-3.556-.24-.56-.5-.948-.737-1.182C10.232 4.032 10.076 4 10 4zm3.971 5c-.089-1.546-.383-2.97-.837-4.118A6.004 6.004 0 0115.917 9h-1.946zm-2.003 2H8.032c.093 1.414.377 2.649.766 3.556.24.56.5.948.737 1.182.233.23.389.262.465.262.076 0 .232-.032.465-.262.238-.234.498-.623.737-1.182.389-.907.673-2.142.766-3.556zm1.166 4.118c.454-1.147.748-2.572.837-4.118h1.946a6.004 6.004 0 01-2.783 4.118zm-6.268 0C6.412 13.97 6.118 12.546 6.03 11H4.083a6.004 6.004 0 002.783 4.118z"
                         clip-rule="evenodd" />
                 </svg>
-                <select>
-                    <option value="">English</option>
-                    <option value="">Japanese</option>
+                <select id="language" aria-label="Language">
+                    <option value="en">English</option>
+                    <option value="ja">日本語</option>
                 </select>
             </div>
-            <a class="button" href="/login">Sign In</a>
+            <button type="button" class="button" id="account" data-i18n="signIn">Sign In</button>
         </div>
     </header>
     <div class="splash cta">
@@ -45,31 +47,46 @@
         </div>
         <div class="content">
             <div>
-                <h1>Unlimited films, TV programmes and more.</h1>
-                <h2>Watch anywhere. Cancel at any time.</h2>
-                <h3>Ready to watch? Enter your email to create or restart your membership.</h3>
-                <form>
-                    <div>
-                        <input type="email" id="email" required>
-                        <label for="email">Email address</label>
+                <h1 data-i18n="heroTitle">Unlimited films, TV programmes and more.</h1>
+                <h2 data-i18n="heroSub">Watch anywhere. Cancel at any time.</h2>
+                <h3 data-i18n="ready">Ready to watch? Enter your email to create or restart your membership.</h3>
+                <form class="signup" novalidate>
+                    <div class="field">
+                        <input type="email" id="email" placeholder=" " autocomplete="email" required aria-describedby="email-error">
+                        <label for="email" data-i18n="email">Email address</label>
+                        <p class="error" id="email-error" aria-live="polite"></p>
                     </div>
                     <div>
-                        <button>Get Started &gt;</button>
+                        <button><span data-i18n="start">Get Started</span> &gt;</button>
                     </div>
                 </form>
             </div>
         </div>
     </div>
+    <main>
+    <div class="browse" id="browse">
+        <div class="toolbar">
+            <h2 data-i18n="trending">Trending Now</h2>
+            <input type="search" id="search" placeholder="Search titles" aria-label="Search titles">
+        </div>
+        <div class="filters" id="filters" role="group" aria-label="Genre"></div>
+        <div class="carousel">
+            <button type="button" class="arrow prev" aria-label="Scroll left">&#8249;</button>
+            <ul class="row" id="row"></ul>
+            <button type="button" class="arrow next" aria-label="Scroll right">&#8250;</button>
+        </div>
+        <p class="empty" id="empty" data-i18n="empty" hidden>No titles match your search.</p>
+    </div>
     <section>
         <div class="texts">
-            <h1>Enjoy on your TV.</h1>
-            <p>Watch on smart TVs, PlayStation, Xbox, Chromecast, Apple TV, Blu-ray players and more.</p>
+            <h1 data-i18n="f1t">Enjoy on your TV.</h1>
+            <p data-i18n="f1d">Watch on smart TVs, PlayStation, Xbox, Chromecast, Apple TV, Blu-ray players and more.</p>
         </div>
         <div class="media s1">
             <div>
                 <img src="https://assets.nflxext.com/ffe/siteui/acquisition/ourStory/fuji/desktop/tv.png"
                     alt="Smart TV">
-                <video autoplay playsinline muted loop>
+                <video autoplay playsinline muted loop aria-hidden="true">
                     <source
                         src="https://assets.nflxext.com/ffe/siteui/acquisition/ourStory/fuji/desktop/video-tv-0819.m4v"
                         type="video/mp4">
@@ -79,8 +96,8 @@
     </section>
     <section>
         <div class="texts">
-            <h1>Download your programmes to watch offline.</h1>
-            <p>Enjoy your favorite shows on a variety of devices, including Smart TVs, PlayStation, Xbox, Chromecast, Apple TV, Blu-ray players, and more..</p>
+            <h1 data-i18n="f2t">Download your programmes to watch offline.</h1>
+            <p data-i18n="f2d">Save your favourites easily and always have something to watch.</p>
         </div>
         <div class="media">
             <img src="https://assets.nflxext.com/ffe/siteui/acquisition/ourStory/fuji/desktop/mobile-0819.jpg"
@@ -89,7 +106,7 @@
                 <img class="cover"
                     src="https://assets.nflxext.com/ffe/siteui/acquisition/ourStory/fuji/desktop/boxshot.png"
                     alt="Downloading Cover">
-                <span>Downloading...</span>
+                <span data-i18n="downloading">Downloading...</span>
                 <img src="https://assets.nflxext.com/ffe/siteui/acquisition/ourStory/fuji/desktop/download-icon.gif"
                     alt="Download Icon">
             </div>
@@ -97,8 +114,8 @@
     </section>
     <section>
         <div class="texts">
-            <h1>Enjoy on your TV.</h1>
-            <p>Watch on smart TVs, PlayStation, Xbox, Chromecast, Apple TV, Blu-ray players and more.</p>
+            <h1 data-i18n="f3t">Watch everywhere.</h1>
+            <p data-i18n="f3d">Stream films and TV programmes on your phone, tablet, laptop and TV.</p>
         </div>
         <div class="media s3">
             <img src="https://assets.nflxext.com/ffe/siteui/acquisition/ourStory/fuji/desktop/device-pile.png"
@@ -111,140 +128,87 @@
     </section>
     <section class="last">
         <div class="texts">
-            <h1>Enjoy on your TV.</h1>
-            <p>Stream seamlessly on Smart TVs, gaming consoles, streaming devices, and more, including PlayStation, Xbox, Chromecast, Apple TV, and Blu-ray players..</p>
+            <h1 data-i18n="f4t">Create profiles for children.</h1>
+            <p data-i18n="f4d">Send children on adventures with their favourite characters in a space made just for them.</p>
         </div>
         <div class="media">
             <img alt="Kids Value Prop" class="our-story-card-img"
                 src="https://assets.nflxext.com/ffe/siteui/acquisition/ourStory/fuji/cards/kidsValueProp.png"
-                data-uia="our-story-card-img">
+                loading="lazy">
         </div>
     </section>
     <div class="faq cta">
-        <h1>Frequently Asked Questions</h1>
+        <h1 data-i18n="faqTitle">Frequently Asked Questions</h1>
         <div class="questions">
-            <div class="question">
-                <input type="checkbox" id="q1">
-                <label class="header" for="q1">
-                    What is Netflix?
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
-                        stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                </label>
-                <div class="answer">
-                    Netflix is a subscription-based streaming platform that provides access to a vast collection of
-                    movies, TV series, documentaries, and original productions. It allows users to stream content
-                    anytime, anywhere, on devices like smart TVs, smartphones, tablets, and computers.
-
-                    With no commercials and flexible subscription plans, Netflix offers personalized recommendations,
-                    offline downloads, and a seamless viewing experience across multiple screens.
-                </div>
-            </div>
-            <div class="question">
-                <input type="checkbox" id="q6">
-                <label class="header" for="q6">
-                    How much does Netflix cost?
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
-                        stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                </label>
-                <div class="answer">
-                    Netflix offers four subscription plans in India:
-
-                    - Mobile – ₹149/month (1 mobile, SD quality)
-                    - Basic – ₹199/month (1 device, HD quality)
-                    - Standard – ₹499/month (2 devices, Full HD)
-                    - Premium – ₹649/month (4 devices, Ultra HD + HDR)
-
-                    Some Jio and Vodafone Idea plans include Netflix subscriptions. Prices are billed monthly. 🚀 </div>
-            </div>
-            <div class="question">
-                <input type="checkbox" id="q5">
-                <label class="header" for="q5">
-                    What devices support Netflix?
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
-                        stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                </label>
-                <div class="answer">
-                    Netflix supports:  
-
-                    - Smart TVs & Streaming Devices – Fire TV, Apple TV, Chromecast, Roku  
-                    - Mobile & Tablets – Android, iPhone, iPad  
-                    - Computers & Laptops – Windows, Mac, Chromebooks  
-                    - Gaming Consoles – PS4, PS5, Xbox One, Series X/S  
-                    - Set-Top Boxes & Blu-ray Players – Some smart models  
-                    
-                    Watch Netflix on almost any internet-connected screen! 🚀
-
-                </div>
-            </div>
-            <div class="question">
-                <input type="checkbox" id="q2">
-                <label class="header" for="q2">
-                    Is Netflix available worldwide?
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
-                        stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                </label>
-                <div class="answer">
-                    Yes, Netflix is available in over 190 countries worldwide, except for a few regions like China, North Korea, Crimea, Syria, and Russia due to restrictions. Content libraries vary by country based on licensing agreements. 🌍📺
-                </div>
-            </div>
-            <div class="question">
-                <input type="checkbox" id="q3">
-                <label class="header" for="q3">
-                    Can I download Netflix movies and shows?
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
-                        stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                </label>
-                <div class="answer">
-                    Yes! Netflix allows you to **download movies and TV shows on mobile devices, tablets, and Windows PCs for offline viewing. Downloads are not available on smart TVs or gaming consoles. The number of downloads depends on your subscription plan. 🎬📲
-                </div>
-            </div>
-            <div class="question">
-                <input type="checkbox" id="q4">
-                <label class="header" for="q4">
-                    What languages does Netflix support?
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
-                        stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                </label>
-                <div class="answer">
-                    Netflix supports **multiple languages** for both content and user interface.  
-
-                    ### 1. Subtitles & Audio 
-                    - Available in **over 30 languages**, including English, Spanish, French, Hindi, Japanese, and more.  
-                    - Many shows and movies offer **dubbed versions** in multiple languages.  
-                    
-                    ### 2. User Interface & Menus 
-                    - Netflix menus and settings can be used in **over 20 languages.  
-                    
-                    ### 3. Search & Recommendations  
-                    - You can search for content in different languages and get recommendations based on your preferences.  
-                    
-                    Would you like a list of specific languages? 😊
-                </div>
-            </div>
+            <details class="question" name="faq">
+                <summary data-i18n="q1">What is Netflix?</summary>
+                <div class="answer" data-i18n-html="a1"><p>Netflix is a subscription streaming service with films, series, documentaries and original productions. Watch any time on smart TVs, phones, tablets and computers.</p><p>There are no adverts on most plans, and you get personalised recommendations and offline downloads.</p></div>
+            </details>
+            <details class="question" name="faq">
+                <summary data-i18n="q2">How much does Netflix cost?</summary>
+                <div class="answer" data-i18n-html="a2"><p>Monthly plans in India:</p><ul><li>Mobile – ₹149 (1 mobile device, SD)</li><li>Basic – ₹199 (1 device, HD)</li><li>Standard – ₹499 (2 devices, Full HD)</li><li>Premium – ₹649 (4 devices, Ultra HD + HDR)</li></ul><p>Some Jio and Vodafone Idea plans include Netflix.</p></div>
+            </details>
+            <details class="question" name="faq">
+                <summary data-i18n="q3">What devices support Netflix?</summary>
+                <div class="answer" data-i18n-html="a3"><ul><li>Streaming devices: Fire TV, Apple TV, Chromecast, Roku and smart TVs</li><li>Mobiles and tablets: Android, iPhone, iPad</li><li>Computers: Windows, Mac, Chromebook</li><li>Consoles: PlayStation and Xbox</li><li>Some set-top boxes and Blu-ray players</li></ul></div>
+            </details>
+            <details class="question" name="faq">
+                <summary data-i18n="q4">Is Netflix available worldwide?</summary>
+                <div class="answer" data-i18n-html="a4"><p>Netflix is available in over 190 countries, with exceptions such as China, North Korea, Crimea, Syria and Russia. The catalogue varies by country because of licensing.</p></div>
+            </details>
+            <details class="question" name="faq">
+                <summary data-i18n="q5">Can I download Netflix films and shows?</summary>
+                <div class="answer" data-i18n-html="a5"><p>Yes, on phones, tablets and some computers. Downloads are not available on smart TVs or consoles, and the limit depends on your plan.</p></div>
+            </details>
+            <details class="question" name="faq">
+                <summary data-i18n="q6">What languages does Netflix support?</summary>
+                <div class="answer" data-i18n-html="a6"><ul><li>Subtitles and audio in over 30 languages, including English, Spanish, French, Hindi and Japanese</li><li>Menus and settings in over 20 languages</li><li>Search and recommendations that follow your language preferences</li></ul></div>
+            </details>
         </div>
-        <h3>Ready to watch? Enter your email to create or restart your membership.</h3>
-        <form>
-            <div>
-                <input type="email" id="email-faq" required>
-                <label for="email-faq">Email address</label>
-            </div>
-            <div>
-                <button>Get Started &gt;</button>
-            </div>
-        </form>
+        <h3 data-i18n="ready">Ready to watch? Enter your email to create or restart your membership.</h3>
+        <form class="signup" novalidate>
+                    <div class="field">
+                        <input type="email" id="email-faq" placeholder=" " autocomplete="email" required aria-describedby="email-faq-error">
+                        <label for="email-faq" data-i18n="email">Email address</label>
+                        <p class="error" id="email-faq-error" aria-live="polite"></p>
+                    </div>
+                    <div>
+                        <button><span data-i18n="start">Get Started</span> &gt;</button>
+                    </div>
+                </form>
     </div>
+</main>
+    <footer>
+        <p data-i18n="disclaimer">Learning project. Not affiliated with Netflix. Sign-up and sign-in are simulated.</p>
+    </footer>
+
+    <button type="button" class="to-top" id="toTop" aria-label="Back to top">&#8593;</button>
+    <div class="toast" id="toast" role="status"></div>
+
+    <dialog id="titleDialog" aria-labelledby="titleName">
+        <button type="button" class="close" aria-label="Close">&times;</button>
+        <div class="art" id="titleArt"></div>
+        <div class="body">
+            <h2 id="titleName"></h2>
+            <p class="meta" id="titleMeta"></p>
+            <p id="titleText"></p>
+            <button type="button" class="primary" id="listToggle"></button>
+        </div>
+    </dialog>
+
+    <dialog id="signInDialog" aria-labelledby="signInTitle">
+        <button type="button" class="close" aria-label="Close">&times;</button>
+        <form class="body" id="signInForm">
+            <h2 id="signInTitle" data-i18n="signIn">Sign In</h2>
+            <p class="meta" data-i18n="demo">Demo only. Do not enter a real password.</p>
+            <input type="email" id="signInEmail" placeholder="Email address" aria-label="Email address" required>
+            <div class="password">
+                <input type="password" id="signInPassword" placeholder="Password (min. 6 characters)" aria-label="Password" minlength="6" required autocomplete="off">
+                <button type="button" id="showPassword" data-i18n="show">Show</button>
+            </div>
+            <button class="primary" data-i18n="signIn">Sign In</button>
+        </form>
+    </dialog>
 </body>
 
 </html>
